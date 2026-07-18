@@ -1,0 +1,21 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# --- Phiếu đã xuất (tự sinh, không cần lưu vào git) ---
+App_Tao_De/phieu_da_tao/*.docx
+
+# --- Hệ điều hành / trình soạn thảo ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+.idea/
+.vscode/
+
+# --- File tạm của Word ---
+~$*.docx

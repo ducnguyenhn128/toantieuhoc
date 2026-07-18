@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tạo phiếu bài tập – Talent Math</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#fff; --ink:#1f2a44; --muted:#6b7793;
+    --brand:#2f6df6; --brand-d:#1f52c9; --line:#e3e8f2; --ok:#16a34a;
+    --p1:#eef4ff; --p2:#fef6ec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(120deg,#2f6df6,#5a86ff);color:#fff;padding:18px 24px}
+  header h1{margin:0;font-size:20px}
+  header p{margin:4px 0 0;opacity:.9;font-size:13px}
+  .wrap{max-width:1120px;margin:22px auto;padding:0 18px;display:grid;
+        grid-template-columns:320px 1fr;gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+        padding:16px;box-shadow:0 1px 2px rgba(30,42,68,.04)}
+  h2{font-size:15px;margin:0 0 12px}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);
+        border-radius:8px;font:inherit;color:var(--ink);background:#fff}
+  textarea{resize:vertical;line-height:1.5}
+  .row{display:flex;gap:10px}
+  .row>*{flex:1}
+  button{cursor:pointer;border:none;border-radius:8px;font:inherit;font-weight:600;padding:10px 14px}
+  .btn{background:var(--brand);color:#fff}
+  .btn:hover{background:var(--brand-d)}
+  .btn.sec{background:#eef2fb;color:var(--brand-d)}
+  .btn.sec:hover{background:#e2e9f8}
+  .btn.big{width:100%;padding:13px;font-size:15px;margin-top:14px}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+  .panel-p1{border-left:4px solid var(--brand)}
+  .panel-p2{border-left:4px solid #e6a23c}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;
+        background:var(--p1);color:var(--brand-d);margin-left:6px}
+  .pill.o{background:var(--p2);color:#b9761b}
+  .count{font-size:12px;color:var(--muted);float:right}
+  .adv summary{cursor:pointer;font-size:13px;color:var(--brand-d);font-weight:600}
+  .adv[open]{margin-top:6px}
+  #toast{position:fixed;right:18px;bottom:18px;background:#1f2a44;color:#fff;
+        padding:11px 16px;border-radius:9px;opacity:0;transform:translateY(8px);
+        transition:.25s;font-size:13.5px;max-width:360px}
+  #toast.show{opacity:1;transform:none}
+  #toast.err{background:#c0392b}
+  .grp{font-weight:700;color:#334}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tạo phiếu bài tập Toán tiểu học</h1>
+  <p>Nhập đề trực tiếp hoặc chọn dạng bài để tự sinh đề · Xuất phiếu .docx theo mẫu ô li</p>
+</header>
+
+<div class="wrap">
+  <!-- COT TRAI: sinh de + thong tin phieu -->
+  <div>
+    <div class="card">
+      <h2>1 · Thông tin phiếu</h2>
+      <label>Tiêu đề phiếu</label>
+      <input id="title" value="PHIẾU LUYỆN TẬP TOÁN">
+      <label>Tên trường / trung tâm</label>
+      <input id="ten_truong" value="Talent Math">
+    </div>
+
+    <div class="card" style="margin-top:16px;border-left:4px solid #16a34a">
+      <h2>2 · Đề ôn theo giai đoạn <span class="pill" style="background:#e7f7ee;color:#15803d">gợi ý sẵn</span></h2>
+      <div class="row">
+        <div>
+          <label>Lớp</label>
+          <select id="k_lop"><option value="3">Lớp 3</option>
+            <option value="4">Lớp 4</option><option value="5">Lớp 5</option></select>
+        </div>
+        <div>
+          <label>Giai đoạn</label>
+          <select id="k_ky">
+            <option value="GK1">Giữa học kì 1</option>
+            <option value="CK1">Cuối học kì 1</option>
+            <option value="GK2">Giữa học kì 2</option>
+            <option value="CK2">Cuối học kì 2</option>
+            <option value="HE">Ôn hè</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn big" style="margin-top:12px;background:#16a34a" onclick="taoDeKy()">
+        Tạo đề ôn (10 câu ngắn + 2 tự luận)</button>
+      <div class="hint">Tự điền tiêu đề và toàn bộ đề vào 2 phần bên phải theo đúng
+        trọng tâm của giai đoạn. Bấm lại để đổi bộ đề khác.</div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>3 · Tự sinh đề theo dạng</h2>
+      <label>Chọn dạng bài</label>
+      <select id="dang_id"></select>
+      <div class="row" style="margin-top:8px">
+        <div>
+          <label>Số câu</label>
+          <input id="n" type="number" min="1" max="30" value="6">
+        </div>
+        <div>
+          <label>Thêm vào</label>
+          <select id="target">
+            <option value="1">Phần 1 (trả lời ngắn)</option>
+            <option value="2">Phần 2 (ô li)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" onclick="sinhDe()">Sinh đề ➜ thêm vào</button>
+        <button class="btn sec" style="flex:.7" onclick="sinhDe(true)">Xem thử</button>
+      </div>
+      <div class="hint">Mỗi lần bấm sẽ sinh số ngẫu nhiên khác nhau. Đề được thêm vào ô
+        Phần tương ứng bên phải — bạn có thể sửa tay thoải mái.</div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>Nâng cao</h2>
+      <details class="adv">
+        <summary>Tuỳ chọn nâng cao (ô li, cỡ chữ)</summary>
+        <div class="row">
+          <div><label>Số cột Phần 2</label>
+            <select id="p2_cols"><option>1</option><option>2</option></select></div>
+          <div><label>Số dòng ô li</label>
+            <input id="p2_grid_rows" type="number" min="4" max="30" value="12"></div>
+        </div>
+        <div class="row">
+          <div><label>Cỡ ô li (cm)</label>
+            <input id="p2_sq_cm" type="number" step="0.1" min="0.4" max="1" value="0.6"></div>
+          <div><label>Cỡ chữ</label>
+            <input id="fsz" type="number" min="11" max="16" value="13"></div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- COT PHAI: 2 phan de -->
+  <div>
+    <div class="card panel-p1">
+      <h2>Phần 1 — Trả lời ngắn <span class="pill">ô đáp số bên phải</span>
+        <span class="count" id="c1">0 câu</span></h2>
+      <label>Lời dẫn</label>
+      <input id="instr_p1" value="Trả lời ngắn (ghi đáp số vào ô bên phải):">
+      <label>Danh sách câu hỏi (mỗi dòng 1 câu)</label>
+      <textarea id="part1" rows="9" placeholder="Ví dụ:&#10;Tổng hai số là 48, hiệu là 12. Tìm hai số đó.&#10;Tìm 25% của 800."></textarea>
+    </div>
+
+    <div class="card panel-p2" style="margin-top:16px">
+      <h2>Phần 2 — Trình bày bài giải <span class="pill o">lưới ô li</span>
+        <span class="count" id="c2">0 câu</span></h2>
+      <label>Lời dẫn</label>
+      <input id="instr_p2" value="Giải bài toán sau (trình bày bài giải vào ô li):">
+      <label>Danh sách bài toán (mỗi dòng 1 bài)</label>
+      <textarea id="part2" rows="7" placeholder="Ví dụ:&#10;Một cửa hàng có hai thùng dầu chứa tất cả 96 lít..."></textarea>
+    </div>
+
+    <button class="btn big" onclick="xuat()">⬇  Xuất phiếu .docx</button>
+    <div class="hint" style="text-align:center">File cũng được lưu tại thư mục
+      <b>App_Tao_De / phieu_da_tao</b>.</div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const DANH_MUC = {{ danh_muc | tojson }};
+const sel = document.getElementById('dang_id');
+let curLop = null;
+DANH_MUC.forEach(d=>{
+  if(d.lop!==curLop){curLop=d.lop;
+    const og=document.createElement('optgroup');og.label='Lớp '+d.lop;og.className='grp';
+    og.id='lop'+d.lop;sel.appendChild(og);}
+  const o=document.createElement('option');
+  o.value=d.id;o.textContent=d.ten;o.dataset.phan=d.phan;
+  document.getElementById('lop'+d.lop).appendChild(o);
+});
+// dat "Them vao" theo goi y phan cua dang bai
+sel.addEventListener('change',()=>{
+  const p=sel.selectedOptions[0].dataset.phan;
+  document.getElementById('target').value=p;
+});
+sel.dispatchEvent(new Event('change'));
+
+function toast(msg,err){
+  const t=document.getElementById('toast');t.textContent=msg;
+  t.className='show'+(err?' err':'');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.className='',3200);
+}
+function updCounts(){
+  const c=id=>document.getElementById(id).value.split('\n').filter(s=>s.trim()).length;
+  document.getElementById('c1').textContent=c('part1')+' câu';
+  document.getElementById('c2').textContent=c('part2')+' câu';
+}
+['part1','part2'].forEach(id=>document.getElementById(id).addEventListener('input',updCounts));
+
+async function sinhDe(preview){
+  const body={dang_id:sel.value,n:document.getElementById('n').value};
+  const r=await fetch('/api/sinh_de',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(body)});
+  const j=await r.json();
+  if(!j.ok){toast(j.loi||'Lỗi sinh đề',true);return;}
+  if(preview){toast('Xem thử: '+j.cau[0]);return;}
+  const tgt=document.getElementById('target').value==='2'?'part2':'part1';
+  const ta=document.getElementById(tgt);
+  ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+j.cau.join('\n');
+  updCounts();
+  toast('Đã thêm '+j.cau.length+' câu vào Phần '+document.getElementById('target').value);
+}
+
+async function taoDeKy(){
+  const body={lop:document.getElementById('k_lop').value,
+              ky:document.getElementById('k_ky').value};
+  const r=await fetch('/api/de_theo_ky',{method:'POST',
+    headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json();
+  if(!j.ok){toast(j.loi||'Lỗi tạo đề',true);return;}
+  document.getElementById('title').value=j.title;
+  document.getElementById('part1').value=j.part1.join('\n');
+  document.getElementById('part2').value=j.part2.join('\n');
+  document.getElementById('instr_p1').value='Trả lời ngắn (ghi đáp số vào ô bên phải):';
+  document.getElementById('instr_p2').value='Giải các bài toán sau (trình bày bài giải vào ô li):';
+  updCounts();
+  toast('Đã tạo đề: '+j.ten_ky+' — 10 câu ngắn + 2 bài tự luận');
+}
+
+async function xuat(){
+  const g=id=>document.getElementById(id).value;
+  const body={title:g('title'),ten_truong:g('ten_truong'),
+    instr_p1:g('instr_p1'),instr_p2:g('instr_p2'),
+    part1:g('part1'),part2:g('part2'),
+    p2_cols:g('p2_cols'),p2_grid_rows:g('p2_grid_rows'),
+    p2_sq_cm:g('p2_sq_cm'),fsz:g('fsz')};
+  const r=await fetch('/api/xuat',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(body)});
+  if(!r.ok){const j=await r.json().catch(()=>({}));toast(j.loi||'Lỗi xuất file',true);return;}
+  const blob=await r.blob();
+  const cd=r.headers.get('Content-Disposition')||'';
+  const m=cd.match(/filename="?([^"]+)"?/);
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=m?m[1]:'phieu.docx';a.click();URL.revokeObjectURL(a.href);
+  toast('Đã xuất phiếu .docx ✓');
+}
+updCounts();
+</script>
+</body>
+</html>
