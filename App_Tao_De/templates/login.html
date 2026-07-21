@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng nhập – Talent Math</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#fff; --ink:#1f2a44; --muted:#6b7793;
+    --brand:#2f6df6; --brand-d:#1f52c9; --line:#e3e8f2; --err:#c0392b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);
+       color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+        padding:32px 28px;box-shadow:0 4px 18px rgba(30,42,68,.08);width:100%;max-width:340px}
+  h1{font-size:18px;margin:0 0 4px}
+  p.sub{font-size:13px;color:var(--muted);margin:0 0 20px}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 6px}
+  input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;
+        font:inherit;color:var(--ink)}
+  button{width:100%;margin-top:16px;cursor:pointer;border:none;border-radius:8px;
+        font:inherit;font-weight:600;padding:11px;background:var(--brand);color:#fff}
+  button:hover{background:var(--brand-d)}
+  .loi{margin-top:12px;font-size:13px;color:var(--err)}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Tạo phiếu bài tập – Talent Math</h1>
+  <p class="sub">Nhập mật khẩu nội bộ để tiếp tục</p>
+  <form method="post">
+    <label for="password">Mật khẩu</label>
+    <input type="password" id="password" name="password" autofocus required autocomplete="current-password">
+    <button type="submit">Đăng nhập</button>
+  </form>
+  {% if loi %}<div class="loi">{{ loi }}</div>{% endif %}
+</div>
+</body>
+</html>

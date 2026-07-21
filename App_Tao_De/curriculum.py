@@ -249,6 +249,25 @@ def a4_dt_hbh_thoi(rng):
     return f"Tính diện tích hình thoi có độ dài hai đường chéo {m} cm và {n} cm."
 
 
+def a4_lam_tron(rng):
+    n = _ri(rng, 10000, 999999)
+    hang = rng.choice(["nghìn", "chục nghìn", "trăm nghìn"])
+    return f"Làm tròn số {_fmt(n)} đến hàng {hang}."
+
+
+def a4_dat_tinh(rng):
+    if rng.random() < 0.5:
+        a = _ri(rng, 10000, 99999); b = _ri(rng, 1000, 9999)
+        op = rng.choice(["+", "−"])
+        if op == "−" and a < b:
+            a, b = b, a
+        return f"Đặt tính rồi tính:   {_fmt(a)} {op} {_fmt(b)}"
+    a = _ri(rng, 123, 9999); b = _ri(rng, 12, 99)
+    if rng.random() < 0.5:
+        return f"Đặt tính rồi tính:   {_fmt(a)} × {b}"
+    return f"Đặt tính rồi tính:   {_fmt(a * b)} : {b}"
+
+
 # ---- LOI VAN lop 4
 def w4_tong_hieu(rng):
     be = _ri(rng, 20, 120); hieu = _ri(rng, 8, 60); lon = be + hieu; tong = be + lon
@@ -371,6 +390,85 @@ def a5_van_toc(rng):
     return f"Một ô tô đi quãng đường {s} km với vận tốc {v} km/giờ. Tính thời gian đi."
 
 
+def a5_hon_so(rng):
+    d = _ri(rng, 2, 9)
+    t = rng.choice(["doips", "doihs", "tinh"])
+    if t == "doips":
+        ng = _ri(rng, 1, 6); tu = _ri(rng, 1, d - 1)
+        return f"Viết hỗn số {ng} {_ps(tu, d)} dưới dạng phân số."
+    if t == "doihs":
+        ng = _ri(rng, 1, 6); tu = ng * d + _ri(rng, 1, d - 1)
+        return f"Viết phân số {_ps(tu, d)} dưới dạng hỗn số."
+    n1 = _ri(rng, 1, 4); t1 = _ri(rng, 1, d - 1); n2 = _ri(rng, 1, 4); t2 = _ri(rng, 1, d - 1)
+    op = rng.choice(["+", "−"])
+    if op == "−" and (n1, t1) < (n2, t2):
+        n1, t1, n2, t2 = n2, t2, n1, t1
+    return f"{n1} {_ps(t1, d)} {op} {n2} {_ps(t2, d)} = …"
+
+
+def a5_lam_tron_stp(rng):
+    x = round(rng.uniform(1, 99), 2)
+    hang = rng.choice(["đơn vị", "phần mười"])
+    return f"Làm tròn số {_fmt_dec(x)} đến hàng {hang}."
+
+
+def a5_nhan_chia_10(rng):
+    x = round(rng.uniform(1, 999), 2)
+    mul = rng.choice(["10", "100", "1000", "0,1", "0,01"])
+    op = rng.choice(["×", ":"])
+    return f"{_fmt_dec(x)} {op} {mul} = …"
+
+
+def a5_doi_dv_dt(rng):
+    a = _ri(rng, 1, 9)
+    if rng.random() < 0.5:
+        return f"{a} ha = … m²"
+    return f"{a} km² = … ha"
+
+
+def a5_dtxq_hop(rng):
+    if rng.random() < 0.5:
+        a = _ri(rng, 5, 20); b = _ri(rng, 4, 15); c = _ri(rng, 3, 12)
+        return (f"Tính diện tích xung quanh và diện tích toàn phần của hình hộp chữ nhật "
+                f"có chiều dài {a} cm, rộng {b} cm, cao {c} cm.")
+    a = _ri(rng, 3, 12)
+    return f"Tính diện tích toàn phần của hình lập phương có cạnh {a} cm."
+
+
+def a5_thoi_gian(rng):
+    t = rng.choice(["cong", "tru", "nhan", "chia"])
+    if t == "cong":
+        h1 = _ri(rng, 1, 5); p1 = _ri(rng, 1, 59); h2 = _ri(rng, 1, 4); p2 = _ri(rng, 1, 59)
+        return f"{h1} giờ {p1} phút + {h2} giờ {p2} phút = …"
+    if t == "tru":
+        h1 = _ri(rng, 5, 10); p1 = _ri(rng, 10, 59); h2 = _ri(rng, 1, 4); p2 = _ri(rng, 1, p1)
+        return f"{h1} giờ {p1} phút − {h2} giờ {p2} phút = …"
+    if t == "nhan":
+        h = _ri(rng, 1, 4); p = _ri(rng, 1, 50); k = _ri(rng, 2, 5)
+        return f"{h} giờ {p} phút × {k} = …"
+    k = _ri(rng, 2, 5); h = _ri(rng, 2, 20)
+    return f"{h * k} giờ : {k} = …"
+
+
+def a5_tong_hieu_ti(rng):
+    a = _ri(rng, 2, 5); b = _ri(rng, 2, 5)
+    while b == a:
+        b = _ri(rng, 2, 5)
+    k = _ri(rng, 4, 12)
+    if rng.random() < 0.5:
+        tong = (a + b) * k
+        return f"Hai số có tổng bằng {tong}, tỉ số của hai số là {_ps(a, b)}. Tìm hai số đó."
+    hieu = abs(a - b) * k
+    return f"Hai số có hiệu bằng {hieu}, tỉ số của hai số là {_ps(a, b)}. Tìm hai số đó."
+
+
+def a5_ti_le_ban_do(rng):
+    ratio = rng.choice([100, 500, 1000, 2000])
+    cm = _ri(rng, 2, 15)
+    return (f"Trên bản đồ tỉ lệ 1 : {_fmt(ratio)}, một đoạn thẳng đo được {cm} cm. "
+            f"Tính độ dài thật của đoạn thẳng đó (theo mét).")
+
+
 # ---- LOI VAN lop 5
 def w5_tile(rng):
     k1 = _ri(rng, 2, 5); tong = k1 * _ri(rng, 8, 20); k2 = _ri(rng, 6, 12)
@@ -449,47 +547,65 @@ CURRICULUM = {
     ], w3_hai_phep_tinh, c3_bieu_thuc),
 
     # ---------- LOP 4
+    # GK1: so co nhieu chu so, lam tron, so sanh, doi don vi, bieu thuc chu, TBC
     (4, "GK1"): ("Ôn giữa học kì 1", [
-        a4_doc_so, a4_so_sanh, a4_tbc, a4_doi_dv, a4_bieu_thuc_chu,
+        a4_doc_so, a4_so_sanh, a4_lam_tron, a4_tbc, a4_doi_dv, a4_bieu_thuc_chu,
     ], w4_tong_hieu, c4_bieu_thuc),
 
+    # CK1: them phep cong tru so lon (dat tinh), tong-hieu, chia het, hbh-thoi
     (4, "CK1"): ("Ôn cuối học kì 1", [
-        a4_so_sanh, a4_tbc, a4_doi_dv, a4_bieu_thuc_chu, a4_dt_hbh_thoi,
+        a4_so_sanh, a4_lam_tron, a4_dat_tinh, a4_tbc, a4_doi_dv,
+        a4_bieu_thuc_chu, a4_chia_het, a4_dt_hbh_thoi,
     ], w4_tong_hieu, c4_thuan_tien),
 
+    # GK2: nhan chia so lon, phan so (rut gon, quy dong, so sanh, cong tru)
     (4, "GK2"): ("Ôn giữa học kì 2", [
-        a4_chia_het, a4_rut_gon, a4_quy_dong, a4_so_sanh_ps, a4_cong_tru_ps,
+        a4_dat_tinh, a4_chia_het, a4_rut_gon, a4_quy_dong, a4_so_sanh_ps, a4_cong_tru_ps,
     ], w4_tong_ti, c4_bieu_thuc),
 
+    # CK2: du 4 phep tinh phan so, tim phan so cua so, hbh-thoi
     (4, "CK2"): ("Ôn cuối học kì 2", [
         a4_rut_gon, a4_cong_tru_ps, a4_nhan_chia_ps, a4_ps_cua_so, a4_dt_hbh_thoi, a4_so_sanh_ps,
     ], w4_tong_ti, c4_thuan_tien),
 
     (4, "HE"): ("Ôn hè (lên lớp 5)", [
-        a4_so_sanh, a4_tbc, a4_doi_dv, a4_rut_gon, a4_quy_dong,
-        a4_cong_tru_ps, a4_nhan_chia_ps, a4_ps_cua_so, a4_chia_het,
+        a4_so_sanh, a4_lam_tron, a4_dat_tinh, a4_tbc, a4_doi_dv, a4_rut_gon,
+        a4_quy_dong, a4_cong_tru_ps, a4_nhan_chia_ps, a4_ps_cua_so, a4_chia_het,
     ], w4_hieu_ti, c4_bieu_thuc),
 
     # ---------- LOP 5
+    # GK1 (den tuan ~9): on phan so + HON SO (Bai 7), so thap phan: khai niem,
+    #                     so sanh, viet so do dang STP, lam tron STP
     (5, "GK1"): ("Ôn giữa học kì 1", [
-        a4_rut_gon, a4_cong_tru_ps, a5_doc_stp, a5_so_sanh_stp, a5_cong_tru_stp, a5_doi_dv_stp,
+        a4_rut_gon, a4_cong_tru_ps, a4_nhan_chia_ps, a5_hon_so,
+        a5_doc_stp, a5_so_sanh_stp, a5_doi_dv_stp, a5_lam_tron_stp,
     ], w5_tile, c5_bieu_thuc),
 
+    # CK1 (het HK1): 4 phep tinh STP, nhan chia 10-0,1, don vi dien tich (ha, km2),
+    #                hinh tam giac - thang - tron (Chu de 5)
     (5, "CK1"): ("Ôn cuối học kì 1", [
-        a5_cong_tru_stp, a5_nhan_chia_stp, a5_so_sanh_stp, a5_doi_dv_stp, a5_ti_so_pt,
-    ], w5_phan_tram, c5_bieu_thuc),
-
-    (5, "GK2"): ("Ôn giữa học kì 2", [
-        a5_ti_so_pt, a5_hinh_phang, a5_so_do_tg, a5_nhan_chia_stp, a5_doi_dv_stp,
+        a5_cong_tru_stp, a5_nhan_chia_stp, a5_nhan_chia_10, a5_so_sanh_stp,
+        a5_doi_dv_stp, a5_doi_dv_dt, a5_hinh_phang, a5_hon_so,
     ], w5_hinh, c5_bieu_thuc),
 
+    # GK2 (dau HK2): ti so - ti so phan tram, ti le ban do, tong-ti/hieu-ti,
+    #                the tich va DTXQ/DTTP hinh hop - lap phuong
+    (5, "GK2"): ("Ôn giữa học kì 2", [
+        a5_ti_so_pt, a5_ti_le_ban_do, a5_tong_hieu_ti, a5_the_tich,
+        a5_dtxq_hop, a5_nhan_chia_stp, a5_hinh_phang,
+    ], w5_phan_tram, c5_bieu_thuc),
+
+    # CK2 (het HK2): so do thoi gian (4 phep), van toc - quang duong - thoi gian,
+    #                on the tich, ti so phan tram
     (5, "CK2"): ("Ôn cuối học kì 2", [
-        a5_the_tich, a5_van_toc, a5_so_do_tg, a5_hinh_phang, a5_ti_so_pt,
+        a5_the_tich, a5_dtxq_hop, a5_van_toc, a5_thoi_gian,
+        a5_ti_so_pt, a5_tong_hieu_ti, a5_hinh_phang,
     ], w5_chuyen_dong, c5_thuan_tien),
 
     (5, "HE"): ("Ôn hè (lên lớp 6)", [
-        a5_cong_tru_stp, a5_nhan_chia_stp, a5_ti_so_pt, a5_hinh_phang,
-        a5_the_tich, a5_van_toc, a5_doi_dv_stp, a4_nhan_chia_ps,
+        a5_cong_tru_stp, a5_nhan_chia_stp, a5_nhan_chia_10, a5_ti_so_pt,
+        a5_hinh_phang, a5_the_tich, a5_van_toc, a5_thoi_gian,
+        a5_hon_so, a5_tong_hieu_ti, a4_nhan_chia_ps,
     ], w5_phan_tram, c5_bieu_thuc),
 }
 
