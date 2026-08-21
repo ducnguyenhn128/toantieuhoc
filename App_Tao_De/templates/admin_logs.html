@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhật ký – Talent Math</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#fff;--ink:#1f2a44;--muted:#6b7793;--brand:#2f6df6;--brand-d:#1f52c9;--line:#e3e8f2}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(120deg,#2f6df6,#5a86ff);color:#fff;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+  header a{color:#fff;text-decoration:none;font-size:13px;background:rgba(255,255,255,.2);padding:6px 14px;border-radius:6px;font-weight:600}
+  .wrap{max-width:1100px;margin:22px auto;padding:0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(30,42,68,.04)}
+  h2{margin:0 0 14px;font-size:16px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:#eef4ff;color:var(--brand-d);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h2>📋 Nhật ký hoạt động</h2>
+  <div><a href="/admin/teachers">👥 Giáo viên</a> &nbsp;<a href="/admin/worksheets">📄 Phiếu đã tạo</a> &nbsp;<a href="/">🏠 Trang chính</a> &nbsp;<a href="/logout">Đăng xuất</a></div>
+</header>
+<div class="wrap">
+  <div class="card">
+    <h2>200 hoạt động gần nhất</h2>
+    <table>
+      <thead><tr><th>#</th><th>Thời gian</th><th>Giáo viên</th><th>Hành động</th><th>Chi tiết</th><th>IP</th></tr></thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td>{{log.id}}</td>
+          <td>{{log.created_at}}</td>
+          <td>{{log.full_name or 'N/A'}}</td>
+          <td><span class="pill">{{log.action}}</span></td>
+          <td>{{log.details or ''}}</td>
+          <td>{{log.ip_address or ''}}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

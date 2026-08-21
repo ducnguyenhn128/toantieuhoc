@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý giáo viên – Talent Math</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#fff;--ink:#1f2a44;--muted:#6b7793;--brand:#2f6df6;--brand-d:#1f52c9;--line:#e3e8f2;--ok:#16a34a;--err:#c0392b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(120deg,#2f6df6,#5a86ff);color:#fff;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+  header a{color:#fff;text-decoration:none;font-size:13px;background:rgba(255,255,255,.2);padding:6px 14px;border-radius:6px;font-weight:600}
+  .wrap{max-width:1100px;margin:22px auto;padding:0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(30,42,68,.04);margin-bottom:18px}
+  h2{margin:0 0 14px;font-size:16px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase}
+  .btn{cursor:pointer;border:none;border-radius:6px;font:inherit;font-weight:600;padding:8px 12px;font-size:13px}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-d)}
+  .btn-danger{background:#fee2e2;color:#c0392b}
+  .btn-danger:hover{background:#fecaca}
+  .row{display:flex;gap:10px;margin-top:10px}
+  .row>*{flex:1}
+  input,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;color:var(--ink);background:#fff}
+  .flash{margin-bottom:14px;padding:10px 14px;border-radius:8px;font-size:13.5px}
+  .flash.ok{background:#dcfce7;color:#14532d}
+  .flash.error{background:#fee2e2;color:#7f1d1d}
+</style>
+</head>
+<body>
+<header>
+  <h2>👥 Quản lý giáo viên</h2>
+  <div><a href="/admin/logs">📋 Nhật ký</a> &nbsp;<a href="/admin/worksheets">📄 Phiếu đã tạo</a> &nbsp;<a href="/">🏠 Trang chính</a> &nbsp;<a href="/logout">Đăng xuất</a></div>
+</header>
+<div class="wrap">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}{% for cat,msg in messages %}<div class="flash {{cat}}">{{msg}}</div>{% endfor %}{% endif %}
+  {% endwith %}
+  <div class="card">
+    <h2>Thêm giáo viên</h2>
+    <form method="post" action="/admin/teachers/add">
+      <div class="row">
+        <div><label>Tên đăng nhập</label><input name="username" required></div>
+        <div><label>Họ và tên</label><input name="full_name" required></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label>Mật khẩu</label><input type="password" name="password" required></div>
+        <div><label>Vai trò</label><select name="role"><option value="teacher">Giáo viên</option><option value="admin">Quản trị</option></select></div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="margin-top:12px">Thêm</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Danh sách ({{ teachers|length }})</h2>
+    <table>
+      <thead><tr><th>#</th><th>Tên đăng nhập</th><th>Họ tên</th><th>Vai trò</th><th>Ngày tạo</th><th></th></tr></thead>
+      <tbody>
+        {% for t in teachers %}
+        <tr>
+          <td>{{t.id}}</td>
+          <td>{{t.username}}</td>
+          <td>{{t.full_name}}</td>
+          <td>{{t.role}}</td>
+          <td>{{t.created_at}}</td>
+          <td>
+            {% if t.id != session.teacher_id %}
+            <form method="post" action="/admin/teachers/delete/{{t.id}}" style="display:inline" onsubmit="return confirm('Xóa giáo viên này?')">
+              <button class="btn btn-danger" type="submit">Xóa</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

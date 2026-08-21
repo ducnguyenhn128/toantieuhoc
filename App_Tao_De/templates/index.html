@@ -51,9 +51,19 @@
 </head>
 <body>
 <header>
-  <h1>Tạo phiếu bài tập Toán tiểu học</h1>
-  <p>Nhập đề trực tiếp hoặc chọn dạng bài để tự sinh đề · Xuất phiếu .docx theo mẫu ô li</p>
-  <a href="/logout" style="position:absolute;right:18px;top:18px;background:rgba(255,255,255,.2);color:#fff;padding:6px 14px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600">Đăng xuất</a>
+  <div>
+    <h1 style="margin:0;font-size:20px">Tạo phiếu bài tập Toán tiểu học</h1>
+    <p style="margin:4px 0 0;opacity:.9;font-size:13px">Nhập đề trực tiếp hoặc chọn dạng bài để tự sinh đề · Xuất phiếu .docx theo mẫu ô li</p>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    {% if session.role == 'admin' %}
+    <a href="/admin/teachers" style="color:#fff;text-decoration:none;font-size:13px;background:rgba(255,255,255,.2);padding:6px 14px;border-radius:6px;font-weight:600">👥 Giáo viên</a>
+    <a href="/admin/logs" style="color:#fff;text-decoration:none;font-size:13px;background:rgba(255,255,255,.2);padding:6px 14px;border-radius:6px;font-weight:600">📋 Nhật ký</a>
+    <a href="/admin/worksheets" style="color:#fff;text-decoration:none;font-size:13px;background:rgba(255,255,255,.2);padding:6px 14px;border-radius:6px;font-weight:600">📄 Phiếu</a>
+    {% endif %}
+    <span style="color:#fff;font-size:13px;opacity:.9">{{session.full_name}} ({{session.username}})</span>
+    <a href="/logout" style="color:#fff;text-decoration:none;font-size:13px;background:rgba(255,255,255,.2);padding:6px 14px;border-radius:6px;font-weight:600">Đăng xuất</a>
+  </div>
 </header>
 
 <div class="wrap">
@@ -229,6 +239,7 @@ async function taoDeKy(){
 async function xuat(){
   const g=id=>document.getElementById(id).value;
   const body={title:g('title'),ten_truong:g('ten_truong'),
+    grade:g('k_lop'),period:g('k_ky'),
     instr_p1:g('instr_p1'),instr_p2:g('instr_p2'),
     part1:g('part1'),part2:g('part2'),
     p2_cols:g('p2_cols'),p2_grid_rows:g('p2_grid_rows'),
@@ -240,7 +251,7 @@ async function xuat(){
   const cd=r.headers.get('Content-Disposition')||'';
   const m=cd.match(/filename="?([^"]+)"?/);
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download=m?m[1]:'phieu.docx';a.click();URL.revokeObjectURL(a.href);
+  a.download=m?m[1]:'phieu.docx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   toast('Đã xuất phiếu .docx ✓');
 }
 updCounts();
