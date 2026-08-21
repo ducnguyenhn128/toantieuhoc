@@ -6,6 +6,9 @@ __pycache__/
 venv/
 env/
 
+# --- Database ---
+App_Tao_De/data.db
+
 # --- Phiếu đã xuất (tự sinh, không cần lưu vào git) ---
 App_Tao_De/phieu_da_tao/*.docx
 
