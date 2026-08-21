@@ -1,1 +1,1 @@
-web: cd App_Tao_De && python app.py
+web: python App_Tao_De/app.py
