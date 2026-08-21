@@ -154,9 +154,10 @@ def api_xuat():
     tid = session.get("teacher_id")
     grade = d.get("grade") or None
     period = d.get("period") or None
+    export_date = d.get("export_date") or None
     if tid:
-        create_worksheet(tid, title, grade, period, fpath)
-        log_action(tid, "export_worksheet", f"Xuất: {title} | Lớp {grade or '-'} | {period or '-'}", request.remote_addr)
+        create_worksheet(tid, title, grade, period, fpath, export_date=export_date)
+        log_action(tid, "export_worksheet", f"Xuất: {title} | Lớp {grade or '-'} | {period or '-'} | Ngày {export_date or '-'}", request.remote_addr)
 
     with open(fpath, "rb") as f:
         data = f.read()

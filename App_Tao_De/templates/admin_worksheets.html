@@ -28,7 +28,7 @@
   <div class="card">
     <h2>Danh sách phiếu đã xuất ({{ worksheets|length }})</h2>
     <table>
-      <thead><tr><th>#</th><th>Tiêu đề</th><th>Giáo viên</th><th>Lớp</th><th>Kỳ</th><th>File</th><th>Thời gian</th></tr></thead>
+      <thead><tr><th>#</th><th>Tiêu đề</th><th>Giáo viên</th><th>Lớp</th><th>Kỳ</th><th>Ngày xuất</th><th>File</th><th>Thời gian</th></tr></thead>
       <tbody>
         {% for w in worksheets %}
         <tr>
@@ -37,6 +37,7 @@
           <td>{{w.full_name}}</td>
           <td>{{w.grade or '-'}}</td>
           <td>{{w.period or '-'}}</td>
+          <td>{{w.export_date or '-'}}</td>
           <td><a href="{{w.file_path}}">{{w.file_path.split('/')[-1]}}</a></td>
           <td>{{w.created_at}}</td>
         </tr>

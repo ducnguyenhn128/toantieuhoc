@@ -33,6 +33,7 @@ def init_db():
             title TEXT NOT NULL,
             grade INTEGER,
             period TEXT,
+            export_date TEXT,
             file_path TEXT,
             created_at TEXT DEFAULT (datetime('now','localtime')),
             FOREIGN KEY (teacher_id) REFERENCES teachers(id)
@@ -49,6 +50,10 @@ def init_db():
         CREATE INDEX IF NOT EXISTS idx_worksheets_teacher ON worksheets(teacher_id);
         CREATE INDEX IF NOT EXISTS idx_logs_teacher ON logs(teacher_id);
     """)
+    # Migration: add export_date if missing
+    cols = [r[1] for r in cur.execute("PRAGMA table_info(worksheets)").fetchall()]
+    if "export_date" not in cols:
+        cur.execute("ALTER TABLE worksheets ADD COLUMN export_date TEXT")
     conn.commit()
     conn.close()
 
@@ -108,11 +113,11 @@ def log_action(teacher_id, action, details=None, ip_address=None):
     conn.close()
 
 
-def create_worksheet(teacher_id, title, grade, period, file_path):
+def create_worksheet(teacher_id, title, grade, period, file_path, export_date=None):
     conn = get_db()
     cur = conn.cursor()
-    cur.execute("INSERT INTO worksheets (teacher_id, title, grade, period, file_path) VALUES (?,?,?,?,?)",
-                (teacher_id, title, grade, period, file_path))
+    cur.execute("INSERT INTO worksheets (teacher_id, title, grade, period, export_date, file_path) VALUES (?,?,?,?,?,?)",
+                (teacher_id, title, grade, period, export_date, file_path))
     conn.commit()
     wid = cur.lastrowid
     conn.close()

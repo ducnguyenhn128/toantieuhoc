@@ -75,6 +75,10 @@
       <input id="title" value="PHIẾU LUYỆN TẬP TOÁN">
       <label>Tên trường / trung tâm</label>
       <input id="ten_truong" value="Talent Math">
+      <div class="row">
+        <div><label>Lớp</label><select id="k_lop"><option value="3">Lớp 3</option><option value="4">Lớp 4</option><option value="5">Lớp 5</option></select></div>
+        <div><label>Ngày xuất</label><input id="export_date" type="date"></div>
+      </div>
     </div>
 
     <div class="card" style="margin-top:16px;border-left:4px solid #16a34a">
@@ -239,7 +243,7 @@ async function taoDeKy(){
 async function xuat(){
   const g=id=>document.getElementById(id).value;
   const body={title:g('title'),ten_truong:g('ten_truong'),
-    grade:g('k_lop'),period:g('k_ky'),
+    grade:g('k_lop'),period:g('k_ky'),export_date:g('export_date'),
     instr_p1:g('instr_p1'),instr_p2:g('instr_p2'),
     part1:g('part1'),part2:g('part2'),
     p2_cols:g('p2_cols'),p2_grid_rows:g('p2_grid_rows'),
@@ -255,6 +259,11 @@ async function xuat(){
   toast('Đã xuất phiếu .docx ✓');
 }
 updCounts();
+
+// Set default export date to today
+const today = new Date().toISOString().slice(0,10);
+const dateInput = document.getElementById('export_date');
+if(dateInput) dateInput.value = today;
 </script>
 </body>
 </html>
