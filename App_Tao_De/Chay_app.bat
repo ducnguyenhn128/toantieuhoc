@@ -1,4 +1,13 @@
 @echo off
+REM ==========================================================================
+REM  KHOI DONG UNG DUNG TAO PHIEU BAI TAP TOAN TIEU HOC  -  WINDOWS (.bat)
+REM --------------------------------------------------------------------------
+REM  Luu y: Co 3 file khoi dong cho 3 he dieu hanh, logic phai GIONG NHAU:
+REM    - Windows : Chay_app.bat      (file nay)
+REM    - macOS   : Chay_app.command  (bam dup tu Finder)
+REM    - Linux   : Chay_app.sh       (Ubuntu, chay trong Terminal)
+REM  => Khi sua file nay, PHAI SUA CA 3 FILE de dong bo.
+REM ==========================================================================
 chcp 65001 >nul
 title Tao phieu bai tap - Talent Math
 cd /d "%~dp0"
