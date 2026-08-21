@@ -12,7 +12,7 @@ import datetime
 import webbrowser
 import threading
 
-from flask import Flask, request, jsonify, send_file, render_template
+from flask import Flask, request, jsonify, send_file, render_template, session, redirect, url_for
 
 import generators as G
 import curriculum as C
@@ -23,6 +23,34 @@ OUT_DIR = os.path.join(HERE, "phieu_da_tao")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY", "talent-math-local-dev-key")
+APP_PASSWORD = os.environ.get("APP_PASSWORD", "talentmath")
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        pw = request.form.get("password", "")
+        if pw == APP_PASSWORD:
+            session["logged_in"] = True
+            return redirect(url_for("index"))
+        return render_template("login.html", loi="Mật khẩu không đúng")
+    return render_template("login.html")
+
+
+@app.route("/logout")
+def logout():
+    session.pop("logged_in", None)
+    return redirect(url_for("login"))
+
+
+@app.before_request
+def require_login():
+    allowed = ["/login", "/static", "/favicon.ico"]
+    if any(request.path.startswith(p) for p in allowed):
+        return
+    if not session.get("logged_in"):
+        return redirect(url_for("login"))
 
 
 def _lines(text):
